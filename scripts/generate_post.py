@@ -183,7 +183,7 @@ Return ONLY valid JSON (no markdown, no backticks):
     for attempt in range(3):
         try:
             message = client.messages.create(
-                model="claude-sonnet-4-5",
+                model="claude-sonnet-5-5",
                 max_tokens=8000,
                 messages=[{"role": "user", "content": prompt_safe}]
             )
@@ -207,7 +207,7 @@ Return ONLY valid JSON (no markdown, no backticks):
             print("Repair failed - retrying API with shorter word count...")
             prompt_short = prompt_safe.replace('1,200-1,500 words', '700-900 words')
             message2 = client.messages.create(
-                model="claude-sonnet-4-5",
+                model="claude-sonnet-5-5",
                 max_tokens=6000,
                 messages=[{"role": "user", "content": prompt_short}]
             )
