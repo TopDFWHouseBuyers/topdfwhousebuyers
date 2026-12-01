@@ -165,7 +165,8 @@ REQUIREMENTS:
 4. Include Texas-specific context - community property laws, homestead exemption, no state income tax, Texas foreclosure timeline, HOA rules
 5. Meta title under 60 characters
 6. Meta description under 160 characters
-7. CRITICAL: In content_html, use single quotes for ALL HTML attributes (e.g. href='/#offer' not href="/#offer"). This is required so the JSON stays valid.
+7. LOCAL SPECIFICITY: Include at least two concrete local details a Dallas-Fort Worth reader would value, such as the county and its appraisal district (Collin, Dallas, Denton or Tarrant), a typical Texas timeline, or a well-known Texas rule or program. Only use facts you are highly confident are accurate. Do NOT invent statistics, dollar amounts, dates, or names of local organizations. If you are not sure of a specific number, describe it in general terms instead.
+8. CRITICAL: In content_html, use single quotes for ALL HTML attributes (e.g. href='/#offer' not href="/#offer"). This is required so the JSON stays valid.
 
 Return ONLY valid JSON (no markdown, no backticks):
 {{
