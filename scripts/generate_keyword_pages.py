@@ -132,7 +132,7 @@ Return ONLY valid JSON (no markdown):
         max_tokens=2500,
         messages=[{"role": "user", "content": prompt_safe}]
     )
-    raw = message.content[0].text.strip()
+    raw = next(b.text for b in message.content if b.type == "text").strip()
     raw = re.sub(r'^```json\s*', '', raw)
     raw = re.sub(r'\s*```$', '', raw)
     return json.loads(raw)
