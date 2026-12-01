@@ -195,7 +195,7 @@ Return ONLY valid JSON (no markdown, no backticks):
             else:
                 raise
 
-    raw = message.content[0].text.strip()
+    raw = next(b.text for b in message.content if b.type == "text").strip()
 
     try:
         return json.loads(clean_json(raw))
@@ -211,7 +211,7 @@ Return ONLY valid JSON (no markdown, no backticks):
                 max_tokens=6000,
                 messages=[{"role": "user", "content": prompt_short}]
             )
-            raw2 = message2.content[0].text.strip()
+            raw2 = next(b.text for b in message2.content if b.type == "text").strip()
             try:
                 return json.loads(clean_json(raw2))
             except json.JSONDecodeError:
