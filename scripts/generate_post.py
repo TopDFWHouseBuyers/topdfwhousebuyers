@@ -77,6 +77,25 @@ EVERGREEN_TOPICS = [
 ]
 
 
+def pick_city_template(city, state, posts_written):
+    """Pick a city-post template this city has not used before, so titles never repeat."""
+    slug_city = city.lower().replace(" ", "-")
+    pattern = re.compile(r"^sell-my-house-fast-" + re.escape(slug_city) + "-" + state + r"-(\d+)$")
+    used = set()
+    blog_dir = Path("blog")
+    if blog_dir.exists():
+        for d in blog_dir.iterdir():
+            m = pattern.match(d.name)
+            if m:
+                used.add(int(m.group(1)) % len(CITY_TOPICS))
+    start = posts_written % len(CITY_TOPICS)
+    for k in range(len(CITY_TOPICS)):
+        idx = (start + k) % len(CITY_TOPICS)
+        if idx not in used:
+            return CITY_TOPICS[idx]
+    return CITY_TOPICS[start]
+
+
 def get_next_topic():
     tracking_file = Path("blog/tracking.json")
     if tracking_file.exists():
@@ -89,7 +108,7 @@ def get_next_topic():
 
     if posts_written % 2 == 0:
         city_idx = tracking.get("city_index", 0) % len(CITIES)
-        topic_template = CITY_TOPICS[posts_written % len(CITY_TOPICS)]
+        topic_template = pick_city_template(CITIES[city_idx], "tx", posts_written)
         city = CITIES[city_idx]
         title = topic_template.format(city=city)
         slug = f"sell-my-house-fast-{city.lower().replace(' ', '-')}-tx-{posts_written}"
